@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callwerk – Das transparenteste CRM der Welt</title>
+<meta name="description" content="Callwerk ist das Vertriebs-CRM für Telefon-Teams: Power- und Multi-Dialer, Live-Mitschrift mit KI-Auswertung, Pipeline, Smart Views, Battle, Provisionen und Rechnungen in einem.">
+<meta property="og:title" content="Callwerk – Das transparenteste CRM der Welt">
+<meta property="og:description" content="Telefonieren, mitschreiben, auswerten, abrechnen. Alles in einem CRM.">
+<meta property="og:image" content="https://call-werk.de/img/view.webp">
+<meta name="theme-color" content="#040c08">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --bg:#040c08;--bg2:#07140d;--card:#0b1c13;--line:rgba(61,245,155,.16);--line2:rgba(255,255,255,.08);
+  --ink:#EAFBF2;--muted:#9CC9B1;--g1:#3DF59B;--g2:#14C77A;--g3:#0B7A48;
+  --f-d:"Archivo","Arial Narrow",system-ui,sans-serif;--f-b:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --w:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--f-d);margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+.wrap{width:min(var(--w),100% - 40px);margin-inline:auto}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g1)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:13px 24px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn.pri{color:#04130B;background:linear-gradient(100deg,var(--g1),var(--g2));box-shadow:0 10px 36px rgba(20,199,122,.3),0 0 0 1px rgba(200,255,227,.35) inset}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 46px rgba(20,199,122,.45),0 0 0 1px rgba(200,255,227,.5) inset}
+.btn.sec{border:1px solid rgba(61,245,155,.4);background:rgba(61,245,155,.06)}
+.btn.sec:hover{background:rgba(61,245,155,.15)}
+.btn .arr{transition:transform .2s}.btn:hover .arr{transform:translateX(4px)}
+:focus-visible{outline:2px solid #C8FFE3;outline-offset:3px;border-radius:6px}
+
+/* Navigation */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(4,12,8,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line2)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-d);font-stretch:125%;font-weight:900;letter-spacing:.04em;font-size:19px;text-decoration:none}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--g1);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,245,155,.6)}70%{box-shadow:0 0 0 12px rgba(61,245,155,0)}100%{box-shadow:0 0 0 0 rgba(61,245,155,0)}}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 auto 0 18px;padding:0}
+.nav ul a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+.nav ul a:hover{color:var(--ink)}
+.nav .acts{display:flex;gap:10px}
+.nav .btn{padding:9px 18px;font-size:14.5px}
+@media (max-width:860px){.nav ul{display:none}.nav .acts{margin-left:auto}.nav .btn.sec{display:none}}
+
+/* Hero */
+.hero{position:relative;padding:150px 0 0;isolation:isolate;overflow:hidden;background:radial-gradient(110% 80% at 12% 0%,#0d3d26 0%,#06150e 55%,var(--bg) 100%)}
+.hero svg.swoosh{position:absolute;inset:-5% -20% auto -10%;width:140%;height:100%;z-index:-1;pointer-events:none}
+.sw{fill:none;stroke-linecap:round;stroke-dasharray:900 2400;animation:sweep 9s cubic-bezier(.45,.05,.25,1) infinite}
+.sw:nth-of-type(2){animation-delay:-3s;animation-duration:11s}.sw:nth-of-type(3){animation-delay:-6s;animation-duration:13s}.sw:nth-of-type(4){animation-delay:-1.5s;animation-duration:15s}
+@keyframes sweep{0%{stroke-dashoffset:3300;opacity:0}12%{opacity:1}75%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1;animation:float 14s ease-in-out infinite alternate}
+.orb.a{width:460px;height:460px;background:var(--g2);top:-140px;right:-100px}
+.orb.b{width:340px;height:340px;background:var(--g3);top:40%;left:-160px;animation-delay:-6s}
+@keyframes float{to{transform:translate(-40px,50px) scale(1.12)}}
+.hero-c{max-width:860px}
+.claim{font-stretch:112%;font-weight:900;font-size:clamp(34px,7vw,96px);line-height:.96;margin:18px 0 24px}
+@media (max-width:560px){.claim{font-stretch:96%;font-size:clamp(30px,10.6vw,60px)}.hero{padding-top:120px}}
+.claim span{display:inline-block;opacity:0;transform:translateY(28px);filter:blur(6px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.claim span:nth-child(2){animation-delay:.12s}.claim span:nth-child(3){animation-delay:.24s}.claim span:nth-child(4){animation-delay:.36s}.claim span:nth-child(5){animation-delay:.48s}
+.shine{background:linear-gradient(100deg,var(--g1) 0%,#C8FFE3 35%,var(--g1) 60%,var(--g2) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards,shine 5s linear 1.2s infinite!important}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@keyframes shine{to{background-position:-250% 0}}
+.lead{font-size:clamp(18px,1.7vw,21px);color:#C4EBD6;max-width:640px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid rgba(61,245,155,.3);background:rgba(61,245,155,.07);color:#D8FBE9;border-radius:99px;padding:5px 13px;font-size:13.5px}
+.shot{position:relative;margin:70px auto 0;border-radius:16px 16px 0 0;border:1px solid rgba(61,245,155,.28);border-bottom:0;background:#0d0f12;box-shadow:0 -10px 120px rgba(20,199,122,.22),0 40px 80px rgba(0,0,0,.6);overflow:hidden}
+.shot .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#141619;border-bottom:1px solid rgba(255,255,255,.06)}
+.shot .bar i{width:11px;height:11px;border-radius:50%;background:#2b2f35}
+.shot .bar span{margin:0 auto;font-size:12.5px;color:#8a9199;background:#0d0f12;border-radius:6px;padding:3px 40px}
+.shot img{width:100%;height:auto}
+.hero .fade{position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg));z-index:1;pointer-events:none}
+
+/* Abschnitte */
+section{padding:110px 0}
+.sh{max-width:720px;margin-bottom:54px}
+.sh h2{font-size:clamp(32px,4.2vw,52px);line-height:1.04;font-stretch:108%;font-weight:850;margin:12px 0 16px}
+.sh p{color:var(--muted);font-size:19px}
+.center{text-align:center;margin-inline:auto}
+
+/* Ablauf */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{position:relative;padding:26px 22px 24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(61,245,155,.06),transparent 70%)}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--f-d);font-weight:900;font-stretch:70%;font-size:44px;line-height:1;color:var(--g1);opacity:.9;display:block;margin-bottom:16px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15.5px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.steps{grid-template-columns:1fr}}
+
+/* Funktionen */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{padding:26px;border-radius:18px;background:var(--card);border:1px solid var(--line2);transition:border-color .25s,transform .25s}
+.f:hover{border-color:rgba(61,245,155,.35);transform:translateY(-3px)}
+.f .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(61,245,155,.12);color:var(--g1);margin-bottom:18px}
+.f .ic svg{width:22px;height:22px}
+.f h3{font-size:19px;margin-bottom:6px}
+.f p{color:var(--muted);font-size:15.5px}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+
+/* Showcase */
+.show{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:center}
+.show+.show{margin-top:100px}
+.show.rev{grid-template-columns:1.35fr 1fr}.show.rev .txt{order:2}
+.show h3{font-size:clamp(28px,3vw,38px);line-height:1.08;font-stretch:108%;font-weight:850;margin:10px 0 14px}
+.show p{color:var(--muted)}
+.show ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.show li{display:flex;gap:10px;align-items:flex-start}
+.show li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:rgba(61,245,155,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%233DF59B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.frame{border-radius:14px;overflow:hidden;border:1px solid rgba(61,245,155,.22);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 80px rgba(20,199,122,.12)}
+@media (max-width:900px){.show,.show.rev{grid-template-columns:1fr;gap:28px}.show.rev .txt{order:0}}
+
+/* Transparenz */
+.trans{background:radial-gradient(80% 100% at 50% 0%,#0b2a1b 0%,var(--bg) 70%);border-block:1px solid var(--line2)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.t{padding:30px 26px;border-radius:18px;border:1px solid var(--line);background:rgba(4,12,8,.5)}
+.t b{display:block;font-family:var(--f-d);font-weight:900;font-stretch:70%;font-size:54px;line-height:1;color:var(--g1);margin-bottom:12px}
+.t h3{font-size:20px;margin-bottom:6px}
+.t p{color:var(--muted);font-size:15.5px}
+@media (max-width:860px){.tgrid{grid-template-columns:1fr}}
+
+/* Preise */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.p{position:relative;display:flex;flex-direction:column;padding:32px 28px;border-radius:22px;background:var(--card);border:1px solid var(--line2)}
+.p.hi{background:linear-gradient(170deg,#0f3322,#0a1d13 60%);border-color:rgba(61,245,155,.55);box-shadow:0 20px 70px rgba(20,199,122,.2)}
+.p .tag{position:absolute;top:-13px;left:28px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#04130B;font-size:12.5px;font-weight:800;letter-spacing:.04em;border-radius:99px;padding:4px 12px}
+.p h3{font-size:22px}
+.p .sub{color:var(--muted);font-size:15px;margin-top:4px;min-height:48px}
+.p .amt{display:flex;align-items:baseline;gap:8px;margin:22px 0 4px}
+.p .amt b{font-family:var(--f-d);font-weight:900;font-stretch:80%;font-size:56px;line-height:1;letter-spacing:-.02em}
+.p .amt span{color:var(--muted);font-size:15px}
+.p .per{color:var(--muted);font-size:14px}
+.p ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:10px;font-size:15.5px}
+.p li{display:flex;gap:10px;align-items:flex-start}
+.p li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(61,245,155,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%233DF59B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.p .btn{margin-top:auto;justify-content:center}
+.note{color:var(--muted);font-size:14px;text-align:center;margin-top:26px}
+@media (max-width:900px){.prices{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
+
+/* FAQ */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:10px}
+details{border:1px solid var(--line2);border-radius:14px;background:var(--card);transition:border-color .2s}
+details[open]{border-color:rgba(61,245,155,.35)}
+summary{cursor:pointer;list-style:none;padding:20px 22px;font-weight:700;font-size:17.5px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;font-weight:400;color:var(--g1);transition:transform .2s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 22px 20px;color:var(--muted)}
+
+/* CTA + Footer */
+.cta{text-align:center;padding:100px 0 110px;position:relative;overflow:hidden;isolation:isolate}
+.cta::before{content:"";position:absolute;inset:auto 50% -260px auto;transform:translateX(50%);width:900px;height:520px;border-radius:50%;background:var(--g2);filter:blur(120px);opacity:.28;z-index:-1}
+.cta h2{font-size:clamp(36px,5vw,64px);font-stretch:110%;font-weight:900;line-height:1.02;margin-bottom:18px}
+.cta p{color:var(--muted);font-size:19px;margin-bottom:32px}
+.cta .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line2);padding:30px 0;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+footer nav{display:flex;gap:20px;margin-left:auto}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* Einblenden beim Scrollen */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.claim span{opacity:1;transform:none;filter:none}.rv{opacity:1;transform:none}.sw{stroke-dasharray:none;opacity:.45}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Callwerk Startseite"><i aria-hidden="true"></i>CALLWERK</a>
+    <ul>
+      <li><a href="#funktionen">Funktionen</a></li>
+      <li><a href="#transparenz">Transparenz</a></li>
+      <li><a href="#preise">Preise</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="acts">
+      <a class="btn sec" href="https://app.call-werk.de">Anmelden</a>
+      <a class="btn pri" href="#kontakt" data-demo>Demo anfragen</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="swoosh" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#3DF59B" stop-opacity="0"/><stop offset=".5" stop-color="#3DF59B"/><stop offset="1" stop-color="#C8FFE3" stop-opacity=".9"/></linearGradient>
+      <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#14C77A" stop-opacity="0"/><stop offset=".6" stop-color="#14C77A"/><stop offset="1" stop-color="#7DFFC0"/></linearGradient>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <path class="sw" filter="url(#glow)" stroke="url(#g1)" stroke-width="5" d="M-50 720 C 250 520, 480 860, 760 560 S 1150 260, 1300 140"/>
+    <path class="sw" filter="url(#glow)" stroke="url(#g2)" stroke-width="3" d="M-80 600 C 220 420, 520 720, 820 420 S 1180 200, 1320 60"/>
+    <path class="sw" filter="url(#glow)" stroke="url(#g1)" stroke-width="2" d="M-60 830 C 300 640, 600 900, 900 640 S 1200 420, 1320 320"/>
+    <path class="sw" stroke="url(#g2)" stroke-width="1.5" d="M-40 480 C 260 330, 560 600, 860 300 S 1160 120, 1300 -20"/>
+  </svg>
+  <span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="hero-c">
+      <p class="eyebrow">Vertriebs-CRM mit Power-Dialer</p>
+      <h1 class="claim"><span>Das</span> <span class="shine">transparenteste</span> <span>CRM</span> <span>der</span> <span>Welt.</span></h1>
+      <p class="lead">Telefonieren, mitschreiben, auswerten, abrechnen – alles an einem Ort. Jeder Anruf, jeder Punkt und jeder Euro Provision ist für dein ganzes Team nachvollziehbar.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#kontakt" data-demo>Demo anfragen <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn sec" href="#preise">Preise ansehen</a>
+      </div>
+      <div class="chips"><span>Power- &amp; Multi-Dialer</span><span>Live-Mitschrift</span><span>KI-Auswertung</span><span>Provisionen</span><span>Battle</span></div>
+    </div>
+    <div class="shot rv">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>app.call-werk.de</span></div>
+      <img src="img/view.webp" width="2160" height="1320" alt="Callwerk: Smart View mit Status-Reitern, Lead-Liste und Knöpfen für Power- und Multi-Dialer" fetchpriority="high">
+    </div>
+  </div>
+  <div class="fade" aria-hidden="true"></div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <div class="sh rv"><p class="eyebrow">So läuft ein Tag</p><h2>Vom ersten Anruf bis zum Tagesabschluss.</h2><p>Callwerk führt deine Caller durch den Tag, ohne dass jemand Listen pflegen oder Notizen abtippen muss.</p></div>
+    <div class="steps">
+      <div class="step rv"><h3>Smart View öffnen</h3><p>Jeder sieht nur die Leads, die ihm zugeteilt sind – sortiert nach Status: nicht erreicht, Follow-up, E-Mail versendet.</p></div>
+      <div class="step rv"><h3>Dialer starten</h3><p>Ein Klick und der Power-Dialer ruft Lead für Lead an. Mit dem Multi-Dialer laufen mehrere Leitungen parallel.</p></div>
+      <div class="step rv"><h3>KI schreibt mit</h3><p>Das Gespräch wird live mitgeschrieben und danach ausgewertet. Ergebnis, Status und Follow-up stehen sofort im Lead.</p></div>
+      <div class="step rv"><h3>Tag abschließen</h3><p>Ziele, Punkte und Termine des Tages auf einen Blick – fürs Team sichtbar und auf Wunsch per WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="funktionen" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rv"><p class="eyebrow">Funktionen</p><h2>Alles, was ein Telefon-Vertrieb braucht.</h2><p>Kein Zusammenstecken aus fünf Tools. Callwerk bringt Dialer, CRM, Auswertung und Abrechnung zusammen.</p></div>
+    <div class="grid">
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></div><h3>Power- &amp; Multi-Dialer</h3><p>Leads automatisch nacheinander anrufen oder mehrere Leitungen gleichzeitig wählen lassen. Pause und Stopp jederzeit.</p></div>
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><h3>Live-Mitschrift &amp; KI</h3><p>Jedes Gespräch wird mitgeschrieben und von der KI ausgewertet: Ergebnis, Einwände, nächste Schritte.</p></div>
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg></div><h3>Smart Views</h3><p>Gespeicherte Filter für jede Liste, pro Caller zuteilbar. Aufklappbar nach Status mit Anzahl auf einen Blick.</p></div>
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="5" height="18" rx="1.5"/><rect x="10" y="3" width="5" height="12" rx="1.5"/><rect x="17" y="3" width="4" height="8" rx="1.5"/></svg></div><h3>Pipeline</h3><p>Leads per Drag &amp; Drop durch die Phasen ziehen, mit Deal-Wert und gewichtetem Pipeline-Wert.</p></div>
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><h3>Battle &amp; Ranking</h3><p>Punkte für jede Anwahl, jeden Termin, jeden Abschluss. Caller fordern sich gegenseitig heraus.</p></div>
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7a7 7 0 1 0 0 10M4 10h9M4 14h9"/></svg></div><h3>Provisionen &amp; Rechnungen</h3><p>Provision pro Abschluss automatisch berechnet, Monatsrechnungen direkt aus dem CRM.</p></div>
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Kalender &amp; Follow-ups</h3><p>Wiedervorlagen mit Uhrzeit, Termine und Erinnerungen – nichts fällt mehr durch.</p></div>
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div><h3>E-Mail aus dem Lead</h3><p>Infos direkt aus dem Lead verschicken, mit Vorlagen und Signatur. Der Status springt automatisch mit.</p></div>
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div><h3>Import in Sekunden</h3><p>Excel- und CSV-Listen hochladen, Leads ohne Nummer aussortieren, Firmenlogos automatisch von der Website.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="show">
+      <div class="txt rv"><p class="eyebrow">Pipeline</p><h3>Sieh sofort, wo jeder Deal steht.</h3><p>Status oben im Lead umstellen oder die Karte in der Pipeline verschieben – beides bleibt automatisch gleich.</p>
+        <ul><li>Farbige Status wie „Nicht erreicht“, „Follow-up“, „SC vereinbart“</li><li>Deal-Wert pro Lead, Pipeline-Wert gewichtet nach Chance</li><li>Eigene Pipeline und Team-Pipeline für die Leitung</li></ul></div>
+      <div class="frame rv"><img src="img/pipeline.webp" width="2160" height="1320" alt="Callwerk Pipeline mit Spalten Neu, Nicht erreicht, Follow-up, E-Mail versendet und SC vereinbart" loading="lazy"></div>
+    </div>
+    <div class="show rev">
+      <div class="frame rv"><img src="img/lead.webp" width="2160" height="1320" alt="Callwerk Lead-Seite mit Status, Follow-up, Notizen und Anrufverlauf" loading="lazy"></div>
+      <div class="txt rv"><p class="eyebrow">Lead-Seite</p><h3>Alles zum Kunden auf einer Seite.</h3><p>Anrufen, E-Mail schreiben, Notiz festhalten, Follow-up setzen – ohne die Seite zu wechseln.</p>
+        <ul><li>Verlauf mit Anrufen, Notizen, E-Mails und Terminen</li><li>Follow-up mit Datum und Uhrzeit, Erinnerung inklusive</li><li>Deal-Wert direkt eintragen</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="trans" id="transparenz">
+  <div class="wrap">
+    <div class="sh center rv"><p class="eyebrow">Transparenz</p><h2>Keine Blackbox. Für niemanden.</h2><p>Caller sehen, wofür sie Punkte und Provision bekommen. Die Leitung sieht, was im Team wirklich passiert.</p></div>
+    <div class="tgrid">
+      <div class="t rv"><b>€</b><h3>Jede Provision nachvollziehbar</h3><p>Zu jedem Abschluss steht, wie viel Provision entstanden ist, was ausgezahlt ist und was noch offen ist.</p></div>
+      <div class="t rv"><b>+20</b><h3>Offenes Punkte-System</h3><p>Der Admin legt fest, welcher Anrufausgang wie viele Punkte bringt. Jeder sieht die Regeln und das Ranking.</p></div>
+      <div class="t rv"><b>100%</b><h3>Jeder Anruf dokumentiert</h3><p>Mitschrift, Auswertung und Ergebnis landen automatisch im Lead – auch wenn jemand vergisst, etwas einzutragen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preise">
+  <div class="wrap">
+    <div class="sh center rv"><p class="eyebrow">Preise</p><h2>Einfach. Pro Caller oder einmalig.</h2><p>Monatlich pro Nutzer zahlen oder Callwerk einmal kaufen.</p></div>
+    <div class="prices">
+      <div class="p rv">
+        <h3>Caller</h3><p class="sub">Für Teams, die mit dem Power-Dialer telefonieren.</p>
+        <div class="amt"><b>19,95&nbsp;€</b></div><p class="per">pro Nutzer und Monat</p>
+        <ul><li>CRM, Pipeline &amp; Smart Views</li><li>Power-Dialer</li><li>Live-Mitschrift &amp; KI-Auswertung</li><li>Battle, Ranking &amp; Provisionen</li><li>Kalender, Follow-ups &amp; E-Mail</li></ul>
+        <a class="btn sec" href="#kontakt" data-demo>Demo anfragen</a>
+      </div>
+      <div class="p hi rv">
+        <span class="tag">Beliebt</span>
+        <h3>Multi-Dialer</h3><p class="sub">Für Teams, die mehr Gespräche pro Stunde wollen.</p>
+        <div class="amt"><b>39,99&nbsp;€</b></div><p class="per">pro Nutzer und Monat</p>
+        <ul><li>Alles aus „Caller“</li><li>Multi-Dialer: mehrere Leitungen parallel</li><li>Mehr Gespräche in derselben Zeit</li></ul>
+        <a class="btn pri" href="#kontakt" data-demo>Demo anfragen <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="p rv">
+        <h3>Kauf</h3><p class="sub">Callwerk als eigene Version für dein Unternehmen.</p>
+        <div class="amt"><b>1.990&nbsp;€</b></div><p class="per">einmalig</p>
+        <ul><li>Alle Funktionen inkl. Multi-Dialer</li><li>Eigene Instanz mit deinem Logo und deinen Farben</li><li>Keine monatlichen Lizenzkosten</li></ul>
+        <a class="btn sec" href="#kontakt" data-demo>Angebot anfragen</a>
+      </div>
+    </div>
+    <p class="note rv">Alle Preise zzgl. MwSt. Telefonie- und KI-Kosten (Gesprächsminuten, API-Nutzung) richten sich nach dem Verbrauch und sind nicht im Preis enthalten.</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh center rv"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>Muss ich etwas installieren?</summary><p>Nein. Callwerk läuft im Browser unter app.call-werk.de. Wer möchte, installiert es zusätzlich als App auf dem Computer.</p></details>
+      <details class="rv"><summary>Brauche ich eine eigene Telefonnummer?</summary><p>Ja, telefoniert wird über eine eigene Rufnummer bei einem Telefonie-Anbieter. Wir helfen bei der Einrichtung.</p></details>
+      <details class="rv"><summary>Was ist der Unterschied zwischen Power- und Multi-Dialer?</summary><p>Der Power-Dialer ruft einen Lead nach dem anderen an. Der Multi-Dialer wählt mehrere Leads gleichzeitig und verbindet dich mit dem, der zuerst abnimmt.</p></details>
+      <details class="rv"><summary>Können Admins selbst Einstellungen ändern?</summary><p>Ja. Nutzer, Smart Views, Lead-Status, Punkte, Provisionen, E-Mail-Vorlagen sowie Logo und Farben stellt ihr selbst in den Einstellungen ein – ohne Programmierung.</p></details>
+      <details class="rv"><summary>Was kostet das Telefonieren und die KI?</summary><p>Gesprächsminuten und die KI-Auswertung werden nach Verbrauch direkt beim jeweiligen Anbieter abgerechnet. Die Kosten hängen davon ab, wie viel ihr telefoniert, und sind nicht im Callwerk-Preis enthalten.</p></details>
+      <details class="rv"><summary>Kann ich meine bestehenden Leads übernehmen?</summary><p>Ja. Excel- oder CSV-Datei hochladen, Spalten zuordnen, fertig. Leads ohne Telefonnummer und Dubletten werden auf Wunsch aussortiert.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="kontakt">
+  <div class="wrap">
+    <h2 class="rv">Bereit für mehr Gespräche?</h2>
+    <p class="rv">Wir zeigen dir Callwerk in einer kurzen Live-Demo.</p>
+    <div class="ctas rv">
+      <a class="btn pri" id="demo-mail" href="mailto:kontakt@call-werk.de?subject=Demo%20Callwerk">Demo anfragen <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn sec" href="https://app.call-werk.de">Zum Login</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" style="font-size:16px"><i aria-hidden="true"></i>CALLWERK</a>
+    <span>© 2026 Callwerk</span>
+    <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://app.call-werk.de">Anmelden</a></nav>
+  </div>
+</footer>
+
+<script>
+  // Navigation bekommt beim Scrollen einen Hintergrund
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // Abschnitte sanft einblenden
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io ? io.observe(el) : el.classList.add('in'); });
+</script>
+</body>
+</html>
