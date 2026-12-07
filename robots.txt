@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://call-werk.de/sitemap.xml
