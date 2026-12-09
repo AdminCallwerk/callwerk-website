@@ -22,11 +22,12 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://call-werk.de/#org", "name": "Callwerk", "url": "https://call-werk.de/", "logo": "https://call-werk.de/img/logo.png"}, {"@type": "WebSite", "@id": "https://call-werk.de/#website", "url": "https://call-werk.de/", "name": "Callwerk", "inLanguage": "de-DE", "publisher": {"@id": "https://call-werk.de/#org"}}, {"@type": "SoftwareApplication", "name": "Callwerk", "applicationCategory": "BusinessApplication", "applicationSubCategory": "CRM", "operatingSystem": "Web", "url": "https://app.call-werk.de/", "image": "https://call-werk.de/img/og.jpg", "publisher": {"@id": "https://call-werk.de/#org"}, "description": "CRM für Telefonvertrieb mit Power- und Multi-Dialer, Live-Mitschrift, KI-Auswertung, Pipeline, Provisionen und Battle.", "offers": [{"@type": "Offer", "name": "Caller", "price": "19.95", "priceCurrency": "EUR", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "19.95", "priceCurrency": "EUR", "unitText": "pro Nutzer und Monat", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Multi-Dialer", "price": "39.99", "priceCurrency": "EUR", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "39.99", "priceCurrency": "EUR", "unitText": "pro Nutzer und Monat", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Kauf", "price": "1990", "priceCurrency": "EUR", "priceSpecification": {"@type": "PriceSpecification", "price": "1990", "priceCurrency": "EUR", "valueAddedTaxIncluded": false}}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Muss ich etwas installieren?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Callwerk läuft im Browser unter app.call-werk.de. Wer möchte, installiert es zusätzlich als App auf dem Computer."}}, {"@type": "Question", "name": "Brauche ich eine eigene Telefonnummer?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, telefoniert wird über eine eigene Rufnummer bei einem Telefonie-Anbieter. Wir helfen bei der Einrichtung."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Power- und Multi-Dialer?", "acceptedAnswer": {"@type": "Answer", "text": "Der Power-Dialer ruft einen Lead nach dem anderen an. Der Multi-Dialer wählt mehrere Leads gleichzeitig und verbindet dich mit dem, der zuerst abnimmt."}}, {"@type": "Question", "name": "Können Admins selbst Einstellungen ändern?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Nutzer, Smart Views, Lead-Status, Punkte, Provisionen, E-Mail-Vorlagen sowie Logo und Farben stellt ihr selbst in den Einstellungen ein – ohne Programmierung."}}, {"@type": "Question", "name": "Was kostet das Telefonieren und die KI?", "acceptedAnswer": {"@type": "Answer", "text": "Gesprächsminuten und die KI-Auswertung werden nach Verbrauch direkt beim jeweiligen Anbieter abgerechnet. Die Kosten hängen davon ab, wie viel ihr telefoniert, und sind nicht im Callwerk-Preis enthalten."}}, {"@type": "Question", "name": "Kann ich meine bestehenden Leads übernehmen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Excel- oder CSV-Datei hochladen, Spalten zuordnen, fertig. Leads ohne Telefonnummer und Dubletten werden auf Wunsch aussortiert."}}]}]}</script>
 <script>try{if(!sessionStorage.getItem('cw_intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-on')}catch(e){}</script>
 <style>
-@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:block}
 :root{
   --bg:#040c08;--bg2:#07140d;--card:#0b1c13;--line:rgba(61,245,155,.16);--line2:rgba(255,255,255,.08);
   --ink:#EAFBF2;--muted:#9CC9B1;--g1:#3DF59B;--g2:#14C77A;--g3:#0B7A48;
@@ -239,7 +240,7 @@ html.intro-on .hero .sw path,html.intro-on .hero .orb{animation-play-state:pause
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="acts">
-      <a class="btn sec" href="https://app.call-werk.de">Anmelden</a>
+      <a class="btn sec" href="https://app.call-werk.de/#anmelden">Anmelden</a>
       <a class="btn pri" href="#kontakt" data-demo>Demo anfragen</a>
     </div>
   </div>
@@ -379,7 +380,7 @@ html.intro-on .hero .sw path,html.intro-on .hero .orb{animation-play-state:pause
     <p class="rv">Wir zeigen dir Callwerk in einer kurzen Live-Demo.</p>
     <div class="ctas rv">
       <a class="btn pri" id="demo-mail" href="mailto:kontakt@call-werk.de?subject=Demo%20Callwerk">Demo anfragen <span class="arr" aria-hidden="true">→</span></a>
-      <a class="btn sec" href="https://app.call-werk.de">Zum Login</a>
+      <a class="btn sec" href="https://app.call-werk.de/#anmelden">Zum Login</a>
     </div>
   </div>
 </section>
@@ -389,7 +390,7 @@ html.intro-on .hero .sw path,html.intro-on .hero .orb{animation-play-state:pause
   <div class="wrap">
     <a class="logo" href="#top" style="font-size:16px"><i aria-hidden="true"></i>CALLWERK</a>
     <span>© 2026 Callwerk</span>
-    <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="https://app.call-werk.de">Anmelden</a></nav>
+    <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="https://app.call-werk.de/#anmelden">Anmelden</a></nav>
   </div>
 </footer>
 
