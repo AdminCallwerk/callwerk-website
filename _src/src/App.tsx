@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  PhoneCall, Mic, Filter, KanbanSquare, Inbox, BarChart3, Trophy, Receipt, CalendarDays, Mail, Upload, MessageCircle,
-  Check, ArrowRight, Eye, Scale, FileAudio,
-} from "lucide-react";
+import { Check, ArrowRight, Eye, Scale, FileAudio } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Laptop } from "@/components/landing/laptop";
 import { TABS, type TabId } from "@/components/landing/screens";
 import { useReveal } from "@/components/landing/use-reveal";
+import { Features } from "@/components/landing/features";
+import { Customize } from "@/components/landing/customize";
 
 const DEMO = "mailto:kontakt@call-werk.de?subject=Demo%20Callwerk";
 const LOGIN = "https://app.call-werk.de/#anmelden";
@@ -32,11 +31,11 @@ function Nav() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
+    <header className="asm-nav fixed inset-x-0 top-0 z-50 px-3 pt-3">
       <nav className={`mx-auto flex max-w-6xl items-center gap-6 rounded-full px-5 py-2.5 transition-all duration-500 ${scrolled ? "glass shadow-[0_10px_40px_-20px_oklch(0_0_0/0.8)]" : "border border-transparent"}`}>
         <a href="#top" aria-label="Callwerk Startseite"><Logo /></a>
         <div className="hidden flex-1 justify-center gap-7 text-sm text-muted-foreground md:flex">
-          {[["Funktionen", "#funktionen"], ["Transparenz", "#transparenz"], ["Preise", "#preise"], ["FAQ", "#faq"]].map(([l, h]) => (
+          {[["Funktionen", "#funktionen"], ["Anpassen", "#anpassen"], ["Transparenz", "#transparenz"], ["Preise", "#preise"], ["FAQ", "#faq"]].map(([l, h]) => (
             <a key={l} href={h} className="transition-colors hover:text-foreground">{l}</a>
           ))}
         </div>
@@ -66,23 +65,21 @@ function Story() {
     const io = new IntersectionObserver((entries) => {
       if (Date.now() < lock.current) return;
       for (const e of entries) if (e.isIntersecting) setActive(e.target.getAttribute("data-step") as TabId);
-    }, { rootMargin: "-45% 0px -45% 0px" });
+    }, { rootMargin: window.matchMedia("(min-width: 1024px)").matches ? "-45% 0px -45% 0px" : "-62% 0px -30% 0px" });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
   const select = (t: TabId) => {
     setActive(t);
     lock.current = Date.now() + 800;
-    if (window.matchMedia("(min-width: 1024px)").matches) {
-      document.querySelector(`[data-step="${t}"]`)?.scrollIntoView({ block: "center" });
-    }
+    document.querySelector(`[data-step="${t}"]`)?.scrollIntoView({ block: "center" });
   };
   return (
     <section aria-label="Callwerk im Überblick" className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:-mt-[22vh]">
       <div className="lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-14">
-        <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center">
+        <div className="sticky top-14 z-20 -mx-4 bg-linear-to-b from-background via-background to-background/0 px-4 pb-6 pt-4 before:absolute before:inset-x-0 before:-top-16 before:h-16 before:bg-background lg:before:hidden lg:top-0 lg:mx-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:bg-none lg:px-0 lg:pb-0 lg:pt-0">
           <Laptop active={active} onSelect={select} />
-          <div role="tablist" aria-label="Bildschirm wählen" className="no-scrollbar -mx-4 mt-6 flex snap-x gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:justify-center lg:px-0">
+          <div role="tablist" aria-label="Bildschirm wählen" className="no-scrollbar asm-up -mx-4 mt-4 flex lg:mt-6 snap-x gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:justify-center lg:px-0">
             {TABS.map((t) => (
               <button key={t.id} role="tab" aria-selected={active === t.id} onClick={() => select(t.id)}
                 className={`shrink-0 snap-start rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${active === t.id ? "border-primary/60 bg-primary/15 text-primary" : "border-border text-muted-foreground hover:text-foreground"}`}>
@@ -90,18 +87,13 @@ function Story() {
               </button>
             ))}
           </div>
-          <div className="mt-6 lg:hidden">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary">{STORY[active].kicker}</p>
-            <h3 className="mt-2 text-2xl font-extrabold">{STORY[active].title}</h3>
-            <p className="mt-2 text-muted-foreground">{STORY[active].text}</p>
-          </div>
         </div>
-        <div className="hidden lg:block">
-          {TABS.map((t) => (
-            <div key={t.id} data-step={t.id} className={`flex min-h-[85vh] flex-col justify-center transition-opacity duration-500 ${active === t.id ? "opacity-100" : "opacity-30"}`}>
+        <div className="relative z-10 lg:block">
+          {TABS.map((t, i) => (
+            <div key={t.id} data-step={t.id} className={`flex min-h-[55vh] flex-col justify-center transition-opacity duration-500 lg:min-h-[85vh] ${i === 0 ? "asm-right" : ""} ${active === t.id ? "opacity-100" : "opacity-30"}`}>
               <p className="text-xs font-semibold uppercase tracking-widest text-primary">{STORY[t.id].kicker}</p>
-              <h3 className="mt-3 text-4xl font-extrabold leading-[1.05]">{STORY[t.id].title}</h3>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{STORY[t.id].text}</p>
+              <h3 className="mt-3 text-3xl font-extrabold leading-[1.05] lg:text-4xl">{STORY[t.id].title}</h3>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground lg:text-lg">{STORY[t.id].text}</p>
             </div>
           ))}
         </div>
@@ -160,37 +152,6 @@ function Day() {
   );
 }
 
-function Spot({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const glow = useRef<HTMLDivElement>(null);
-  return (
-    <div
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        if (glow.current) glow.current.style.transform = `translate(${e.clientX - r.left - 200}px, ${e.clientY - r.top - 200}px)`;
-      }}
-      className={`reveal group relative overflow-hidden rounded-2xl border border-border bg-card/60 p-6 ${className}`}
-    >
-      <div ref={glow} className="glow-blob pointer-events-none absolute left-0 top-0 size-[400px] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-      <div className="relative">{children}</div>
-    </div>
-  );
-}
-
-const FEATURES: [typeof PhoneCall, string, string, string?][] = [
-  [PhoneCall, "Power- & Multi-Dialer", "Automatisch Lead für Lead anrufen – oder mit mehreren Leitungen parallel.", "lg:col-span-2"],
-  [Mic, "Live-Mitschrift & KI-Auswertung", "Jedes Gespräch mitgeschrieben, zusammengefasst und bewertet.", "lg:row-span-2"],
-  [Filter, "Smart Views", "Jeder sieht genau die Leads, die er heute braucht."],
-  [KanbanSquare, "Pipeline", "Deals per Status von „Neu“ bis „Abschluss“."],
-  [Inbox, "Inbox & Aufgaben", "Rückrufe, Follow-ups und Erinnerungen an einem Ort."],
-  [BarChart3, "Gesprächs-Berichte", "Mit Drill-down bis zum einzelnen Anruf.", "lg:col-span-2"],
-  [Trophy, "Battle & Ranking", "Punkte, Ranglisten und Duelle im Team."],
-  [Receipt, "Provisionen & Rechnungen", "Abschlüsse, Provisionen und Auszahlungen sauber dokumentiert."],
-  [CalendarDays, "Kalender", "Mit Google-Kalender, Google Meet und eigener Buchungsseite."],
-  [Mail, "E-Mail aus dem Lead", "Vorlagen senden, ohne das CRM zu verlassen."],
-  [Upload, "Import in Sekunden", "Excel/CSV hochladen – Dubletten werden automatisch zusammengeführt.", "lg:col-span-2"],
-  [MessageCircle, "WhatsApp-Benachrichtigungen", "Tagesziele und Termine direkt ans Team."],
-];
-
 const PLANS = [
   { name: "CRM", price: "39,95 €", per: "pro Nutzer und Monat", cta: "Demo anfragen", items: ["CRM, Pipeline & Smart Views", "Inbox & Aufgaben", "Live-Mitschrift & KI-Auswertung", "Battle, Ranking & Provisionen", "Kalender, Follow-ups & E-Mail"] },
   { name: "Power-Dialer", price: "59,99 €", per: "pro Nutzer und Monat", cta: "Demo anfragen", featured: true, items: ["Alles aus „CRM“", "Power-Dialer (automatisch Lead für Lead)", "Multi-Dialer (mehrere Leitungen parallel)", "Automatische Aufnahme & Auswertung", "Gesprächs-Berichte & Team-Vergleich"] },
@@ -212,12 +173,12 @@ export default function Index() {
   return (
     <div id="top" className="relative overflow-x-clip bg-background">
       <div className="bg-noise pointer-events-none fixed inset-0 z-0" />
-      <div className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[900px]" />
-      <div className="glow-blob pointer-events-none absolute left-1/2 top-[-200px] h-[700px] w-[1100px] -translate-x-1/2 opacity-80" />
+      <div className="asm-grid bg-grid pointer-events-none absolute inset-x-0 top-0 h-[900px]" />
+      <div className="asm-glow pointer-events-none absolute left-1/2 top-[-200px] h-[700px] w-[1100px] -translate-x-1/2"><div className="glow-blob h-full w-full opacity-80" /></div>
       <Nav />
       <main className="relative z-10">
         <section className="mx-auto max-w-5xl px-4 pb-6 pt-32 text-center sm:px-6 sm:pt-36">
-          <p className="reveal mx-auto inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs text-muted-foreground"><span className="pulse-dot size-1.5 rounded-full bg-primary" />CRM für Telefonvertrieb & Kaltakquise</p>
+          <p className="asm-drop mx-auto inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs text-muted-foreground"><span className="pulse-dot size-1.5 rounded-full bg-primary" />CRM für Telefonvertrieb & Kaltakquise</p>
           <h1 className="mt-5 text-5xl font-black leading-[0.95] sm:text-6xl lg:text-7xl">
             {words.map((w, i) => (
               <span key={i}>
@@ -241,15 +202,12 @@ export default function Index() {
 
         <section id="funktionen" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-32 sm:px-6">
           <SectionHead kicker="Funktionen" title="Alles, was ein Callteam braucht." text="Vom ersten Anruf bis zur ausgezahlten Provision – in einem Werkzeug." />
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FEATURES.map(([Icon, t, d, cls]) => (
-              <Spot key={t} className={cls ?? ""}>
-                <div className="grid size-10 place-items-center rounded-xl border border-primary/30 bg-primary/10"><Icon className="size-5 text-primary" /></div>
-                <h3 className="mt-5 text-lg font-bold">{t}</h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">{d}</p>
-              </Spot>
-            ))}
-          </div>
+          <Features />
+        </section>
+
+        <section id="anpassen" className="relative mx-auto max-w-6xl scroll-mt-24 px-4 py-32 sm:px-6">
+          <SectionHead kicker="Anpassen" title="Euer Callwerk. Eure Regeln." text="Ihr stellt alles selbst ein – ohne Programmierung, direkt in den Einstellungen. Klick dich durch und probier es aus." />
+          <Customize />
         </section>
 
         <section id="transparenz" className="relative scroll-mt-24 px-4 py-32 sm:px-6">

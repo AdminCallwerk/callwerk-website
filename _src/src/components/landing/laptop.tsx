@@ -41,7 +41,7 @@ export function Laptop({ active, onSelect }: { active: TabId; onSelect: (t: TabI
   }, []);
 
   return (
-    <div className="relative mx-auto w-full" style={{ perspective: "2200px" }}>
+    <div className="lap-in relative mx-auto w-full" style={{ perspective: "2200px" }}>
       <div className="glow-blob pointer-events-none absolute -inset-x-10 -top-10 bottom-0 opacity-70" />
       <div ref={wrap} className="relative" style={{ transformStyle: "preserve-3d" }}>
         {/* Deckel */}

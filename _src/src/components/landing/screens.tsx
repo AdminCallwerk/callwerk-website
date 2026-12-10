@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Inbox, LayoutGrid, Users, KanbanSquare, CalendarDays, PhoneCall, Trophy, Euro,
   Search, MicOff, PhoneOff, Pause, Phone, StickyNote, CalendarCheck,
@@ -28,7 +28,7 @@ const NAV: { label: string; icon: typeof Inbox; tab?: TabId }[] = [
 
 function Card({ title, children, className = "" }: { title?: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-lg border border-border bg-card/70 p-2.5 ${className}`}>
+    <div className={`mk-card rounded-lg border border-border bg-card/70 p-2.5 ${className}`}>
       {title && <div className="mb-1.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">{title}</div>}
       {children}
     </div>
@@ -256,9 +256,12 @@ const SCREENS: Record<TabId, { title: string; el: () => React.ReactNode }> = {
 
 export function AppMockup({ active, onSelect }: { active: TabId; onSelect: (t: TabId) => void }) {
   const navActive = active === "dialer" ? "Gespräche" : NAV.find((n) => n.tab === active)?.label;
+  // Beim ersten Erscheinen setzt sich die Oberfläche erst zusammen, wenn der Laptop eingefahren ist
+  const first = useRef(true);
+  useEffect(() => { const t = setTimeout(() => { first.current = false; }, 2500); return () => clearTimeout(t); }, []);
   return (
     <div className="flex h-full w-full select-none bg-background text-left text-foreground">
-      <aside className="flex w-[22%] shrink-0 flex-col gap-0.5 border-r border-sidebar-border bg-sidebar p-2">
+      <aside className="mk-side flex w-[22%] shrink-0 flex-col gap-0.5 border-r border-sidebar-border bg-sidebar p-2">
         <div className="mb-2 flex items-center gap-1 px-1.5 font-display text-[10px] font-black tracking-wider">CALLWERK<span className="size-1 rounded-full bg-primary" /></div>
         {NAV.map((n) => {
           const on = n.label === navActive;
@@ -271,12 +274,12 @@ export function AppMockup({ active, onSelect }: { active: TabId; onSelect: (t: T
         })}
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center gap-2 border-b border-border px-3 py-1.5">
+        <div className="mk-top flex items-center gap-2 border-b border-border px-3 py-1.5">
           <div className="flex flex-1 items-center gap-1.5 rounded-md bg-secondary/70 px-2 py-1 text-[9px] text-muted-foreground"><Search className="size-2.5" />Leads, Firmen, Notizen suchen …</div>
           <div className="grid size-5 place-items-center rounded-full bg-primary/20 text-[8px] font-semibold text-primary">LS</div>
         </div>
         <div className="min-h-0 flex-1 overflow-hidden p-3">
-          <div key={active} className="screen-in">
+          <div key={active} className="screen-in" style={{ ["--d" as string]: first.current ? "1.7s" : "0s" }}>
             <div className="mb-2 font-display text-[12px] font-bold">{SCREENS[active].title}</div>
             {SCREENS[active].el()}
           </div>
