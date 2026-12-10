@@ -202,6 +202,14 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
 .fx-bar { transform-origin: bottom; transform: scaleY(.1); }
 .is-visible .fx-bar { animation: fx-bar 1.4s cubic-bezier(.2,.8,.2,1) both; }
 .fx-card:hover .fx-bar { animation: fx-bar 1.2s cubic-bezier(.2,.8,.2,1) both; }
+/* Aufgaben abhaken */
+@keyframes fx-check { from { background: transparent; } to { background: var(--primary); } }
+.fx-check svg { opacity: 0; transition: opacity .2s; }
+.is-visible .fx-check { animation: fx-check .3s ease both; }
+.is-visible .fx-check svg { animation: fx-pop .4s cubic-bezier(.2,.8,.2,1) both; animation-delay: inherit; opacity: 1; }
+@keyframes fx-strike { to { color: var(--muted-foreground); text-decoration-color: currentColor; } }
+.fx-strike { text-decoration: line-through; text-decoration-color: transparent; }
+.is-visible .fx-strike { animation: fx-strike .4s ease both; }
 /* Import */
 @keyframes fx-fill { from { transform: scaleX(0); } }
 .fx-fill { transform-origin: left; transform: scaleX(0); }
