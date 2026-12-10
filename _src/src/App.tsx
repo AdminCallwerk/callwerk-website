@@ -220,8 +220,10 @@ export default function Index() {
           <p className="reveal mx-auto inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs text-muted-foreground"><span className="pulse-dot size-1.5 rounded-full bg-primary" />CRM für Telefonvertrieb & Kaltakquise</p>
           <h1 className="mt-5 text-5xl font-black leading-[0.95] sm:text-6xl lg:text-7xl">
             {words.map((w, i) => (
-              <span key={i} className="word mr-[0.22em]" style={{ animationDelay: `${0.1 + i * 0.09}s` }}>
-                {w === "transparenteste" ? <span className="text-primary">{w}</span> : w}
+              <span key={i}>
+                <span className="word" style={{ animationDelay: `${0.1 + i * 0.09}s` }}>
+                  {w === "transparenteste" ? <span className="text-primary">{w}</span> : w}
+                </span>{i < words.length - 1 ? " " : ""}
               </span>
             ))}
           </h1>
