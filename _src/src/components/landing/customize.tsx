@@ -204,8 +204,23 @@ export function Customize() {
   }, [auto]);
   const P = PANELS[k];
   return (
-    <div ref={ref} className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]" onPointerDown={() => setAuto(false)} onKeyDown={() => setAuto(false)}>
-      <div className="reveal flex flex-col gap-2" role="tablist" aria-label="Einstellungen">
+    <div ref={ref} className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 sm:mt-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]" onPointerDown={() => setAuto(false)} onKeyDown={() => setAuto(false)}>
+      <div className="reveal lg:hidden">
+        <div className="no-scrollbar -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1" role="tablist" aria-label="Einstellungen">
+          {ITEMS.map((it) => {
+            const on = it.k === k; const Icon = it.icon;
+            return (
+              <button key={it.k} role="tab" aria-selected={on} type="button" onClick={() => { setAuto(false); setK(it.k); }}
+                className={`relative flex shrink-0 snap-start items-center gap-2 overflow-hidden rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${on ? "border-primary/60 bg-primary/15 text-primary" : "border-border text-muted-foreground"}`}>
+                <Icon className="size-4" />{it.title}
+                {on && auto && <span className="cz-progress absolute bottom-0 left-0 h-0.5 bg-primary" />}
+              </button>
+            );
+          })}
+        </div>
+        <p key={k} className="cz-panel mt-4 text-sm text-muted-foreground">{ITEMS.find((x) => x.k === k)!.text}</p>
+      </div>
+      <div className="reveal hidden flex-col gap-2 lg:flex" role="tablist" aria-label="Einstellungen">
         {ITEMS.map((it) => {
           const on = it.k === k; const Icon = it.icon;
           return (
